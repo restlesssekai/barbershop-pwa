@@ -8,8 +8,9 @@
 
 ## Текущий этап
 
-**Этап 1. Знакомство с opencode и AGENTS.md — ЗАВЕРШЁН.**
-Следующий: **Этап 2. Skills и MCP** (ждём подтверждения пользователя).
+**Этап 2. Skills и MCP — В ПРОЦЕССЕ.**
+Сделано: подключён и проверен MCP GitHub. Осталось: MCP Supabase, MCP Vercel,
+скилл `frontend-design`, затем закрыть этап коммитом.
 
 ## Что сделано
 
@@ -45,10 +46,33 @@
   компонентов, префикс `use` для хуков (последнее — требование React, а не только стиль).
 - Создан `AGENTS.md` со стеком, стилем кода и правилами работы (одобрен пользователем).
 
+### Этап 2. Skills и MCP (начат)
+
+- Изучена актуальная документация: opencode [MCP servers](https://opencode.ai/docs/mcp-servers/),
+  [Skills](https://opencode.ai/docs/skills/), [Permissions](https://opencode.ai/docs/permissions/),
+  [Keybinds](https://opencode.ai/docs/cli/keybinds/); официальные страницы Supabase MCP,
+  Vercel MCP, GitHub MCP, каталог skills.sh.
+- Выяснено, что Supabase и Vercel поддерживают OAuth без ручного создания токенов;
+  GitHub-удалённый сервер не поддерживает динамическую регистрацию клиента (ошибка
+  «does not support dynamic auth»), поэтому для него нужен персональный токен.
+- Создан `opencode.json` с MCP-сервером GitHub в режиме **только чтение**:
+  `https://api.githubcopilot.com/mcp/readonly`.
+- Создан тонкий PAT GitHub (`github_pat_...`) с минимальными правами; пользователь сохранил
+  его в переменной окружения Windows `GITHUB_PERSONAL_ACCESS_TOKEN`.
+- В `opencode.json` добавлены `oauth: false` и заголовок
+  `Authorization: Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}` — сам секрет в файле отсутствует.
+- Возникла ошибка `Authorization header is badly formatted`: сервис opencode был запущен до
+  появления переменной, поэтому подставил пустое значение. Лечение: записать переменную
+  в конфиг фонового сервиса через `opencode service set env GITHUB_PERSONAL_ACCESS_TOKEN <значение>`
+  (вне репозитория) и перезапустить сервис.
+- Проверка: `opencode mcp list` → `✓ github connected`; тестовый вызов `get_me` вернул
+  пользователя `restlesssekai`. Подключение работает.
+
 ## Что дальше
 
-1. **Этап 2:** по актуальной документации подключить MCP Supabase и Vercel,
-   установить skill для фронтенда, проверить каждый тестовым запросом.
+1. **Этап 2 (остаток):** подключить MCP Supabase и Vercel через OAuth (`/mcps`),
+   установить скилл `frontend-design` в `.opencode/skills/frontend-design/`,
+   проверить каждый тестовым запросом, затем закоммитить.
 2. **Этап 3:** сузить идею до MVP (3–5 функций), записать в `docs/PRD.md`.
 3. Дальше — по плану: PWA → Supabase → функционал → Vercel → чек-лист SaaS → запуск.
 
@@ -61,9 +85,15 @@
 | Не хранить токены и ключи в коде | Секреты попадут в Git; для них позже используем `.env.local` + `.gitignore` |
 | Не добавлять функции без обсуждения | Пользователь просил строгое MVP из 3–5 функций, согласованное в PRD |
 | Стек выбран пользователем в плане этапов | Next.js/TypeScript/Tailwind/Supabase/Vercel/PWA указаны в исходной задаче; AGENTS.md только фиксирует их |
+| GitHub MCP — PAT через переменную окружения, а не OAuth | Удалённый сервер GitHub отклоняет динамическую регистрацию opencode; Docker отсутствует; npm-пакет с таким именем оказался сторонним |
+| GitHub MCP подключён в режиме `readonly` | Для теста достаточно чтения; меньше риска случайно изменить репозиторий |
 
 ## Важные напоминания
 
 - Новые терминалы нужны, чтобы увидеть `node`/`npm` (старые окна не подхватывают обновлённый PATH).
 - Никаких удалений файлов, сбросов базы, force push и платных действий без явного подтверждения.
 - Секреты — только в `.env.local`, который добавлен в `.gitignore`.
+- Токен GitHub хранится в переменной Windows и в конфиге фонового сервиса opencode
+  (вне репозитория); в `opencode.json` только ссылка `{env:...}`.
+- Если токен больше не нужен, удалить его на странице https://github.com/settings/tokens
+  и убрать командами `opencode service set env GITHUB_PERSONAL_ACCESS_TOKEN ""`.
