@@ -8,9 +8,8 @@
 
 ## Текущий этап
 
-**Этап 2. Skills и MCP — В ПРОЦЕССЕ.**
-Сделано: подключён и проверен MCP GitHub. Осталось: MCP Supabase, MCP Vercel,
-скилл `frontend-design`, затем закрыть этап коммитом.
+**Этап 2. Skills и MCP — ЗАВЕРШЁН.**
+Следующий: **Этап 3. Идея и MVP** (нужны ответы пользователя на вопросы по продукту).
 
 ## Что сделано
 
@@ -67,13 +66,21 @@
   (вне репозитория) и перезапустить сервис.
 - Проверка: `opencode mcp list` → `✓ github connected`; тестовый вызов `get_me` вернул
   пользователя `restlesssekai`. Подключение работает.
+- Подключён **Supabase MCP** (`https://mcp.supabase.com/mcp`) через OAuth в браузере,
+  без ручного токена. Проверка: `✓ supabase connected`; через `search_docs` получены
+  страницы документации про Row Level Security.
+- Подключён **Vercel MCP** (`https://mcp.vercel.com`) через OAuth в браузере.
+  Проверка: `✓ vercel connected`; через `search_vercel_documentation` получены страницы
+  про preview-деплои (275 инструментов доступно).
+- Установлен скилл **`frontend-design`**: файлы `SKILL.md` и `LICENSE.txt` скачаны
+  из официального репозитория `anthropics/skills` в `.opencode/skills/frontend-design/`.
+  Проверка: скилл появился в catalogue opencode и успешно загрузился по ID.
 
 ## Что дальше
 
-1. **Этап 2 (остаток):** подключить MCP Supabase и Vercel через OAuth (`/mcps`),
-   установить скилл `frontend-design` в `.opencode/skills/frontend-design/`,
-   проверить каждый тестовым запросом, затем закоммитить.
-2. **Этап 3:** сузить идею до MVP (3–5 функций), записать в `docs/PRD.md`.
+1. **Этап 3:** задать пользователю вопросы по продукту (продукт, пользователь,
+   проблема, монетизация), сузить идею до MVP (3–5 функций), записать в `docs/PRD.md`.
+2. **Этап 4:** каркас PWA на Next.js + TypeScript + Tailwind + Serwist.
 3. Дальше — по плану: PWA → Supabase → функционал → Vercel → чек-лист SaaS → запуск.
 
 ## Принятые решения и почему
