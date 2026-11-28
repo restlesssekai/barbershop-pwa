@@ -64,7 +64,7 @@ export default async function Home() {
         </section>
       </div>
 
-      <footer className="border-t border-slate-200 py-8 text-center text-sm text-slate-500">
+      <footer className="border-t border-slate-200 py-8 text-center text-sm text-slate-700">
         Запись в салон — приложение можно поставить на телефон
       </footer>
     </main>
