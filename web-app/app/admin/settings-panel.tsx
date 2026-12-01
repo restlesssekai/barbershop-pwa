@@ -88,7 +88,7 @@ export function SettingsPanel({
           <h3 className="font-semibold">Название</h3>
           <div className="mt-3 flex flex-col gap-2">
             <input value={salonName} onChange={(e) => setSalonName(e.target.value)} aria-label="Название салона" className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-            <button type="button" onClick={saveSalon} className="rounded-lg bg-blue-800 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Сохранить</button>
+            <button type="button" onClick={saveSalon} className="rounded-lg bg-oxblood px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Сохранить</button>
           </div>
           <h3 className="mt-6 font-semibold">Мастера</h3>
           <ul className="mt-2 text-sm text-slate-700">

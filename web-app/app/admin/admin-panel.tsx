@@ -38,8 +38,8 @@ export function AdminPanel({
   }
 
   return (
-    <main className="min-h-screen bg-[#f4f6f7] text-slate-900">
-      <header className="border-b-4 border-blue-800 bg-slate-950 text-white">
+    <main className="min-h-screen bg-paper text-slate-900">
+      <header className="border-b-4 border-oxblood bg-ink text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6">
           <div>
             <p className="text-sm uppercase tracking-widest text-blue-300">Кабинет</p>
@@ -65,7 +65,7 @@ export function AdminPanel({
               <a href={`/admin?date=${shiftDate(date, view === "week" ? -7 : -1)}&view=${view}`} className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm">← Назад</a>
               <input type="date" value={date} onChange={(event) => { if (event.target.value) router.push(`/admin?date=${event.target.value}&view=${view}`); }} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
               <a href={`/admin?date=${shiftDate(date, view === "week" ? 7 : 1)}&view=${view}`} className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm">Вперёд →</a>
-              <a href={`/admin?date=${date}&view=${view === "day" ? "week" : "day"}`} className="rounded-lg bg-blue-800 px-4 py-2 text-sm font-medium text-white">
+              <a href={`/admin?date=${date}&view=${view === "day" ? "week" : "day"}`} className="rounded-lg bg-oxblood px-4 py-2 text-sm font-medium text-white">
                 {view === "day" ? "Неделя" : "День"}
               </a>
             </div>
@@ -88,7 +88,7 @@ export function AdminPanel({
                 ) : (
                   bookings.map((booking) => (
                     <tr key={booking.id} className="border-t border-slate-100">
-                      <td className="px-4 py-3 font-medium text-blue-900">
+                      <td className="px-4 py-3 font-medium text-oxblood">
                         {new Date(booking.starts_at).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
                       </td>
                       <td className="px-4 py-3">{masterName(booking.master_id)}</td>

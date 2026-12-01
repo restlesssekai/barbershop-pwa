@@ -33,7 +33,7 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f4f6f7] px-6 py-12">
+    <main className="flex min-h-screen items-center justify-center bg-paper px-6 py-12">
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
         <h1 className="text-2xl font-semibold text-slate-900">
           {mode === "login" ? "Вход для владельца" : "Создать аккаунт"}
@@ -51,7 +51,7 @@ export default function LoginPage() {
             Пароль
             <input type="password" required minLength={6} autoComplete={mode === "login" ? "current-password" : "new-password"} value={password} onChange={(e) => setPassword(e.target.value)} className="rounded-lg border border-slate-300 px-3 py-2.5 text-base text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700" />
           </label>
-          <button type="submit" disabled={busy} className="rounded-lg bg-blue-800 px-5 py-3 text-base font-semibold text-white hover:bg-blue-700 disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-900">
+          <button type="submit" disabled={busy} className="rounded-lg bg-oxblood px-5 py-3 text-base font-semibold text-white hover:bg-blue-700 disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-900">
             {busy ? "Проверяем…" : mode === "login" ? "Войти" : "Создать аккаунт"}
           </button>
           <p aria-live="polite" className="min-h-5 text-sm text-red-700">{message}</p>
